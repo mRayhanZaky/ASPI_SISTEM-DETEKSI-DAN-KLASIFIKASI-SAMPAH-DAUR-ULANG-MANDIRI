@@ -1,0 +1,264 @@
+/* Pilah Sampah — mobile-first (portrait).
+   Prinsip: satu-satunya warna berarti "tempat sampah". UI lain netral. */
+
+:root {
+  --bg: #e9eeec;
+  --surface: #ffffff;
+  --ink: #17211e;
+  --muted: #55635e;
+  --line: #c5cfcb;
+  --error: #a4161a;
+  --error-bg: #fbeaea;
+  --stage-bg: #17211e;
+
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--font);
+}
+
+.page {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* --- Judul ------------------------------------------------------------------ */
+.masthead h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.lede {
+  margin: 6px 0 0;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* --- Area kamera / foto ---------------------------------------------------------
+   --ar (lebar/tinggi) diisi app.js dari ukuran video/foto asli, jadi area ini
+   selalu punya rasio yang sama dengan gambar dan bounding box pas posisinya. */
+.stage {
+  --ar: 0.75;
+  position: relative;
+  aspect-ratio: var(--ar);
+  width: min(100%, calc(62vh * var(--ar)));
+  margin-inline: auto;
+  background: var(--stage-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.stage video,
+.stage img,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* rasio sudah sama; "fill" menjamin skala box = skala gambar */
+}
+
+.stage canvas {
+  pointer-events: none;
+}
+
+.stage [hidden] {
+  display: none;
+}
+
+.stage-empty {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--line);
+}
+
+/* --- Kartu hasil ------------------------------------------------------------------ */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result {
+  min-height: 92px;
+  padding: 16px 18px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.result p {
+  margin: 0;
+}
+
+.result-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.result-sub {
+  margin-top: 4px;
+}
+
+.result--idle,
+.result--pending,
+.result--info {
+  color: var(--muted);
+}
+
+.result--uncertain,
+.result--unknown {
+  border-style: dashed;
+}
+
+/* Elemen utama: kartu berwarna seperti tempat sampahnya.
+   Teks dibuat besar & tebal (>= 18.66px bold = "large text" WCAG, kontras min 3:1);
+   warna teks (--bin-ink) dipilih app.js yang kontrasnya paling tinggi. */
+.result--ok {
+  background: var(--bin, var(--surface));
+  color: var(--bin-ink, var(--ink));
+  border-color: transparent;
+}
+
+.result--ok .result-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.result--ok .result-sub {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.error {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 6px solid var(--error);
+  border-radius: 10px;
+  background: var(--error-bg);
+  color: var(--error);
+  font-weight: 500;
+}
+
+.latency {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Tombol ------------------------------------------------------------------------ */
+/* Tombol menempel di bawah layar: selalu terjangkau ibu jari, juga di HP kecil. */
+.controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-block: 10px 12px;
+  background: var(--bg);
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px; /* target sentuh >= 44px */
+  padding: 12px 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.btn-primary.is-running,
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Aturan terpisah: browser lama yang tidak kenal :has() hanya mengabaikan aturan ini. */
+.btn:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Sembunyikan input file secara visual, tapi tetap bisa difokus keyboard.
+   Pola .visually-hidden diadaptasi dari The A11Y Project:
+   https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result {
+    transition: none;
+  }
+}

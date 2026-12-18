@@ -1,0 +1,24 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Sertifikat HTTPS lokal (dibuat scripts/make_cert.sh), JANGAN di-commit ---
+certs/
+
+# --- Bobot model ---
+# Model fallback yang diunduh otomatis oleh Ultralytics tidak perlu di-commit,
+# tetapi model fine-tune kita (best.pt) TETAP di-commit.
+*.pt
+!backend/weights/best.pt
+
+# --- Output Ultralytics ---
+runs/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

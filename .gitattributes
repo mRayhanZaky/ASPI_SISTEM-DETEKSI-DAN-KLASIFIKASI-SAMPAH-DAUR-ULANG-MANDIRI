@@ -1,0 +1,4 @@
+# Jaga line ending agar script jalan di OS masing-masing
+*.sh  text eol=lf
+*.bat text eol=crlf
+*.pt  binary

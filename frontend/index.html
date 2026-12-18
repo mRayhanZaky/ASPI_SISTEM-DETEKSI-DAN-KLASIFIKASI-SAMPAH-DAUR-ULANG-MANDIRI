@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9eeec">
+  <title>Pilah Sampah – Deteksi Sampah Daur Ulang</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Pilah Sampah</h1>
+      <p class="lede">Arahkan kamera ke botol PET, kaleng aluminium, botol kaca, atau kardus untuk melihat tempat buangnya.</p>
+    </header>
+
+    <!-- Area tampilan: video kamera ATAU foto unggahan, dengan canvas bounding box di atasnya -->
+    <section class="stage" id="stage" aria-label="Tampilan kamera dan hasil deteksi">
+      <video id="video" playsinline muted autoplay hidden></video>
+      <img id="photo" alt="Foto yang diunggah" hidden>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <p class="stage-empty" id="stage-empty">Gambar kamera akan muncul di sini.</p>
+    </section>
+
+    <section class="panel" aria-label="Hasil deteksi">
+      <!-- aria-live: pembaca layar mengumumkan hasil hanya saat isinya berubah -->
+      <div id="result" class="result result--idle" aria-live="polite">
+        <p class="result-title" id="result-title">Tekan Mulai kamera atau Unggah foto untuk memulai.</p>
+        <p class="result-sub" id="result-sub" hidden></p>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p id="latency" class="latency" hidden></p>
+    </section>
+
+    <div class="controls">
+      <button id="btn-camera" class="btn btn-primary" type="button">Mulai kamera</button>
+      <!-- Input file di dalam label: membuka pemilih file di semua browser (termasuk iOS) tanpa trik JS -->
+      <label class="btn btn-secondary">
+        <input id="file-input" class="visually-hidden" type="file" accept="image/*">
+        Unggah foto
+      </label>
+    </div>
+
+    <p class="note">Rekomendasi bersifat edukatif. Ikuti aturan pemilahan sampah setempat.</p>
+  </main>
+</body>
+</html>
