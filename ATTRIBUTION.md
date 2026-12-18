@@ -30,7 +30,7 @@ Konsekuensi lisensi: AGPL-3.0 mewajibkan kode sumber turut tersedia ketika peran
 | Pembuat | workspace **"Object Detection"** di Roboflow Universe |
 | Sumber | https://universe.roboflow.com/object-detection-g0zbj/glass-bottle-0mvbi |
 | Lisensi | **Creative Commons Attribution 4.0 International (CC BY 4.0)**, https://creativecommons.org/licenses/by/4.0/ |
-| Perubahan oleh tim | Dipakai sebagai bagian data latih untuk kelas `glass_bottle` dan digabung dengan foto milik tim. Label diselaraskan ke nama kelas `glass_bottle`. |
+| Perubahan oleh tim | Keempat kelasnya (`plastic_bottle`, `aluminum_can`, `glass_bottle`, `cardboard`) dipetakan ke nama kelas tim (`pet_bottle`, `aluminium_can`, `glass_bottle`, `cardboard`). Split train dan valid dipakai untuk pelatihan, split test dipakai sebagai data uji `test_public`. Digabung dengan foto milik tim. |
 
 ### 2.2 Foto milik tim
 
@@ -71,4 +71,4 @@ Setiap potongan di bawah juga diberi komentar sumber langsung di kodenya.
 | `frontend/style.css` | kelas `.visually-hidden` | The A11Y Project, *How-to: Hide content*: https://www.a11yproject.com/posts/how-to-hide-content/ |
 | `scripts/make_cert.sh`, `scripts/make_cert.bat` | perintah `openssl req -x509 ... -addext subjectAltName` | Dokumentasi OpenSSL, *openssl-req*: https://docs.openssl.org/3.0/man1/openssl-req/ |
 
-Selain yang tercantum di atas, kode di repositori ini ditulis oleh tim ASPI untuk proyek ini.
+Selain yang tercantum di atas dan di bagian 5, kode di repositori ini dibuat oleh tim ASPI untuk proyek ini.

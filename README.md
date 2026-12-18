@@ -274,6 +274,10 @@ pilah-sampah/
 │   ├── make_cert.sh / .bat   ← buat sertifikat HTTPS self-signed ke certs/
 │   ├── run_dev.sh / .bat     ← server HTTP localhost + auto-reload
 │   └── run_https.sh / .bat   ← server HTTPS 0.0.0.0:8000 untuk demo HP
+├── notebooks/
+│   └── train_eval.ipynb   ← training & evaluasi YOLO26n di Google Colab
+├── docs/
+│   └── annotation_protocol.md ← protokol pengumpulan & anotasi dataset
 ├── tools/
 │   └── benchmark_api.py   ← benchmark latensi /predict, simpan CSV
 └── tests/
